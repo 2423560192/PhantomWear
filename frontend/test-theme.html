@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>主题测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            transition: background 0.5s ease, color 0.3s ease;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        /* 渐变背景主题 */
+        body.theme-gradient {
+            background: linear-gradient(135deg, 
+                #667eea 0%, 
+                #764ba2 25%, 
+                #f093fb 50%, 
+                #4facfe 75%, 
+                #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 毛玻璃主题 */
+        body.theme-glass {
+            background: linear-gradient(135deg, rgba(30, 60, 114, 0.8) 0%, rgba(42, 82, 152, 0.8) 100%);
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        body.theme-glass::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backdrop-filter: blur(100px);
+            -webkit-backdrop-filter: blur(100px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 白天主题 */
+        body.theme-light {
+            background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%);
+            color: rgba(15, 23, 42, 0.9);
+        }
+
+        /* 夜间主题 */
+        body.theme-dark {
+            background: radial-gradient(ellipse at top, #1a1f3a 0%, #0a0e27 50%),
+                        radial-gradient(ellipse at bottom, #0f1428 0%, #0a0e27 50%);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: inherit;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        button.active {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body class="theme-gradient">
+    <div class="container">
+        <div class="controls">
+            <button onclick="setTheme('gradient')" class="active" id="btn-gradient">渐变背景</button>
+            <button onclick="setTheme('glass')" id="btn-glass">毛玻璃</button>
+            <button onclick="setTheme('light')" id="btn-light">白天模式</button>
+            <button onclick="setTheme('dark')" id="btn-dark">夜间模式</button>
+        </div>
+
+        <div class="card">
+            <h1>🎨 主题切换测试</h1>
+            <p>这是一个主题切换测试页面。点击上方按钮切换不同的主题风格。</p>
+            <p><strong>渐变背景：</strong>动态彩色渐变，充满活力</p>
+            <p><strong>毛玻璃：</strong>磨砂玻璃效果，现代感十足</p>
+            <p><strong>白天模式：</strong>明亮清新，适合白天使用</p>
+            <p><strong>夜间模式：</strong>深色护眼，适合夜间使用</p>
+        </div>
+
+        <div class="card">
+            <h2>✨ 特性</h2>
+            <ul style="padding-left: 20px;">
+                <li>平滑的主题切换动画</li>
+                <li>毛玻璃背景模糊效果</li>
+                <li>响应式设计</li>
+                <li>现代化 UI 风格</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function setTheme(theme) {
+            // 移除所有主题类
+            document.body.classList.remove('theme-gradient', 'theme-glass', 'theme-light', 'theme-dark');
+            // 添加新主题类
+            document.body.classList.add('theme-' + theme);
+            
+            // 更新按钮状态
+            document.querySelectorAll('.controls button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('btn-' + theme).classList.add('active');
+            
+            console.log('主题已切换到:', theme);
+        }
+    </script>
+</body>
+</html>

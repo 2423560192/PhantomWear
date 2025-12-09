@@ -1,0 +1,3 @@
+default_app_config = 'apps.works.apps.WorksConfig'
+
+

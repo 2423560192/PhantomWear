@@ -1,0 +1,1050 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* 全局按钮颜色 */
+  --btn-primary-color: #4876ff;
+  --btn-primary-hover: #3a62e0;
+  --btn-primary-light: rgba(72, 118, 255, 0.15);
+}
+
+/* ==================== CSS 变量定义 ==================== */
+/* 渐变主题变量 */
+body.theme-gradient {
+  --text-primary: rgba(15, 23, 42, 0.95);
+  --text-secondary: rgba(15, 23, 42, 0.95);
+  --text-tertiary: rgba(15, 23, 42, 0.7);
+  --bg-card: rgba(20, 27, 45, 0.7);
+  --bg-card-hover: rgba(30, 41, 59, 0.8);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --btn-primary-bg: #4876ff;
+  --btn-secondary-bg: rgba(30, 41, 59, 0.6);
+  --input-bg: rgba(15, 23, 42, 0.6);
+  --input-border: rgba(255, 255, 255, 0.1);
+}
+
+/* 毛玻璃主题变量 */
+body.theme-glass {
+  --text-primary: rgba(15, 23, 42, 0.95);
+  --text-secondary: rgba(15, 23, 42, 0.95);
+  --text-tertiary: rgba(15, 23, 42, 0.7);
+  --bg-card: rgba(20, 27, 45, 0.7);
+  --bg-card-hover: rgba(30, 41, 59, 0.8);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --btn-primary-bg: #4876ff;
+  --btn-secondary-bg: rgba(30, 41, 59, 0.6);
+  --input-bg: rgba(15, 23, 42, 0.6);
+  --input-border: rgba(255, 255, 255, 0.1);
+}
+
+/* 白天主题变量 */
+body.theme-light {
+  --text-primary: rgba(15, 23, 42, 0.95);
+  --text-secondary: rgba(15, 23, 42, 0.95);
+  --text-tertiary: rgba(15, 23, 42, 0.7);
+  --bg-card: rgba(255, 255, 255, 0.8);
+  --bg-card-hover: rgba(255, 255, 255, 0.9);
+  --border-color: rgba(72, 118, 255, 0.2);
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --btn-primary-bg: #4876ff;
+  --btn-secondary-bg: rgba(241, 245, 249, 0.8);
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --input-border: rgba(72, 118, 255, 0.3);
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  transition: background 0.5s ease, color 0.3s ease;
+  color: var(--text-primary);
+}
+
+#app {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==================== 全局文字样式 ==================== */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+/* ==================== 通用卡片样式 ==================== */
+.card, .panel, .box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 24px var(--shadow-color);
+  transition: all 0.3s ease;
+}
+
+.card:hover, .panel:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 32px var(--shadow-color);
+}
+
+/* ==================== 通用按钮样式 ==================== */
+.btn, button:not(.el-button) {
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid var(--border-color);
+  /* background: var(--btn-secondary-bg); */
+  color: var(--text-primary);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.btn:hover, button:not(.el-button):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.btn-primary {
+  background: var(--btn-primary-bg);
+  border: none;
+  color: #ffffff;
+}
+
+/* ==================== 输入框样式 ==================== */
+input, textarea, select {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text-primary);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #4876ff;
+  box-shadow: 0 0 0 3px rgba(72, 118, 255, 0.1);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* ==================== Element Plus 组件主题适配 ==================== */
+/* 按钮 */
+:deep(.el-button) {
+  transition: all 0.3s ease;
+}
+
+:deep(.el-button--primary) {
+  background: var(--btn-primary-bg);
+  border: none;
+}
+
+:deep(.el-button--default) {
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+/* 下拉菜单 */
+:deep(.el-dropdown-menu) {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+:deep(.el-dropdown-menu__item) {
+  color: var(--text-primary);
+}
+
+:deep(.el-dropdown-menu__item:hover) {
+  background: var(--bg-card-hover);
+}
+
+/* 输入框 */
+:deep(.el-input__wrapper) {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  box-shadow: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+:deep(.el-input__inner) {
+  color: var(--text-primary);
+}
+
+:deep(.el-input__inner::placeholder) {
+  color: var(--text-tertiary);
+}
+
+:deep(.el-textarea__inner) {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text-primary);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* 对话框 */
+:deep(.el-dialog) {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
+
+:deep(.el-dialog__header) {
+  border-bottom: 1px solid var(--border-color);
+}
+
+:deep(.el-dialog__title) {
+  color: var(--text-primary);
+}
+
+:deep(.el-dialog__body) {
+  color: var(--text-secondary);
+}
+
+/* 消息提示 */
+:deep(.el-message) {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+:deep(.el-message__content) {
+  color: var(--text-primary);
+}
+
+/* 确认弹窗 */
+::deep(.el-message-box) {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+::deep(.el-message-box__content) {
+  color: var(--text-secondary);
+}
+
+::deep(.el-message-box__headerbtn),
+::deep(.el-message-box__headerbtn:before),
+::deep(.el-message-box__headerbtn:after) {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+  border: none !important;
+}
+
+::deep(.el-message-box__headerbtn:hover) {
+  background: rgba(0, 0, 0, 0.05) !important;
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+::deep(.el-message-box__headerbtn:focus) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+::deep(.el-message-box__close) {
+  color: var(--text-primary);
+}
+
+::deep(.el-message-box__close:hover) {
+  color: var(--text-primary);
+  opacity: 0.8;
+}
+
+/* 卡片 */
+:deep(.el-card) {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+:deep(.el-card__header) {
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+/* 表格 */
+:deep(.el-table) {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+:deep(.el-table th) {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+:deep(.el-table td) {
+  border-color: var(--border-color);
+}
+
+:deep(.el-table tr) {
+  background: transparent;
+}
+
+:deep(.el-table--enable-row-hover .el-table__body tr:hover > td) {
+  background: var(--bg-card-hover);
+}
+
+/* 分页 */
+:deep(.el-pagination) {
+  color: var(--text-primary);
+}
+
+:deep(.el-pagination button) {
+  background: var(--btn-secondary-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+:deep(.el-pager li) {
+  background: var(--btn-secondary-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+:deep(.el-pager li.active) {
+  background: var(--btn-primary-bg);
+  color: #ffffff;
+  border: none;
+}
+
+/* ==================== 渐变背景主题 - 夜间模式 ==================== */
+body.theme-gradient {
+  background: 
+    radial-gradient(ellipse at top, #1a1f3a 0%, #0a0e27 50%),
+    radial-gradient(ellipse at bottom, #0f1428 0%, #0a0e27 50%);
+  color: rgba(15, 23, 42, 0.95);
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body.theme-gradient::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.12) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ==================== 毛玻璃主题 - 夜间模式 ==================== */
+body.theme-glass {
+  background: 
+    radial-gradient(ellipse at top, #1a1f3a 0%, #0a0e27 50%),
+    radial-gradient(ellipse at bottom, #0f1428 0%, #0a0e27 50%);
+  color: rgba(15, 23, 42, 0.95);
+}
+
+body.theme-glass::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.12) 0%, transparent 50%);
+  backdrop-filter: blur(100px);
+  -webkit-backdrop-filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ==================== 白天主题 ==================== */
+body.theme-light {
+  background: 
+    linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%),
+    radial-gradient(ellipse at top, #3b82f6 0%, #1e40af 50%);
+  color: rgba(15, 23, 42, 0.95);
+}
+
+body.theme-light::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.12) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes lightOrbs {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+
+/* 星星粒子效果 */
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* 发光球体效果 */
+.glow-orb {
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-orb-1 {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.5) 0%, transparent 70%);
+  top: 20%;
+  right: 10%;
+  animation: float 8s ease-in-out infinite;
+}
+
+.glow-orb-2 {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, transparent 70%);
+  bottom: 20%;
+  left: 10%;
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(30px, -30px); }
+}
+
+/* 玻璃拟态效果 - 适配所有主题 */
+.glass-effect {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+/* 渐变主题下的玻璃效果 */
+body.theme-gradient .glass-effect {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* 毛玻璃主题下的玻璃效果 */
+body.theme-glass .glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+}
+
+/* 白天主题下的玻璃效果 */
+body.theme-light .glass-effect {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+
+.glass-card {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+/* 渐变主题下的卡片 */
+body.theme-gradient .glass-card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 4px 24px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* 毛玻璃主题下的卡片 */
+body.theme-glass .glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: 
+    0 4px 24px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* 白天主题下的卡片 */
+body.theme-light .glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  box-shadow: 
+    0 4px 24px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+
+/* 渐变按钮 */
+.gradient-btn {
+  background: #4876ff;
+  border: none;
+  color: #ffffff;
+  padding: 12px 32px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(72, 118, 255, 0.4);
+}
+
+.gradient-btn:hover {
+  transform: translateY(-2px);
+  background: #3a62e0;
+  box-shadow: 0 6px 20px rgba(72, 118, 255, 0.6);
+}
+
+.gradient-btn-orange {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+}
+
+.gradient-btn-orange:hover {
+  box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+}
+
+/* 侧边栏按钮 */
+.sidebar-btn {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  padding: 14px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.sidebar-btn:hover {
+  background: rgba(59, 130, 246, 0.3);
+  border-color: rgba(59, 130, 246, 0.5);
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.sidebar-btn.active {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.4) 0%, rgba(139, 92, 246, 0.4) 100%);
+  border-color: rgba(59, 130, 246, 0.6);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+/* 上传区域 */
+.upload-area {
+  background: rgba(15, 23, 42, 0.4);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 60px 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.upload-area:hover {
+  border-color: rgba(59, 130, 246, 0.6);
+  background: rgba(15, 23, 42, 0.6);
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.5);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* 文本渐变 */
+.gradient-text {
+  background: #4876ff;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 卡片悬停效果 */
+.hover-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px var(--shadow-color);
+}
+
+/* ==================== 高级视觉效果 ==================== */
+/* 发光效果 */
+.glow {
+  position: relative;
+}
+
+.glow::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--btn-primary-bg);
+  opacity: 0;
+  filter: blur(10px);
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.glow:hover::after {
+  opacity: 0.5;
+}
+
+/* 渐变文字 */
+.gradient-text-primary {
+  background: var(--btn-primary-bg);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+}
+
+/* 脉冲动画 */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* 闪烁效果 */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* 白天模式下的闪烁 */
+body.theme-light .shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(59, 130, 246, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 1000px 100%;
+}
+
+/* 平滑滚动 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 自定义滚动条 - 适配主题 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--input-bg);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* ==================== 呼吸动画效果 ==================== */
+/* 背景呼吸动画 - 增强缩放效果 */
+@keyframes breathe-bg {
+  0%, 100% { 
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* 透明度呼吸效果 */
+@keyframes breathe-opacity {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.45; }
+}
+
+/* 模糊度呼吸效果 */
+@keyframes breathe-blur {
+  0%, 100% { 
+    backdrop-filter: blur(8px); 
+    -webkit-backdrop-filter: blur(8px); 
+  }
+  50% { 
+    backdrop-filter: blur(18px); 
+    -webkit-backdrop-filter: blur(18px); 
+  }
+}
+
+/* 缩放呼吸效果 - 增强缩放效果 */
+@keyframes breathe-scale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* 缓慢浮动效果 - 增强浮动效果 */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.03); }
+}
+
+/* 卡片综合呼吸效果 - 增强效果 */
+@keyframes breathe-card {
+  0%, 100% { 
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    transform: scale(1);
+  }
+  50% { 
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+    transform: scale(1.03);
+  }
+}
+
+/* 导航栏呼吸效果 - 增强效果 */
+@keyframes breathe-nav {
+  0%, 100% { 
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  50% { 
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+}
+
+/* 页脚呼吸效果 - 增强效果 */
+@keyframes breathe-footer {
+  0%, 100% { 
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+  50% { 
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+}
+
+/* 全屏背景图片样式 */
+.fullscreen-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+  animation: breathe-bg 6s ease-in-out infinite;
+}
+
+/* 增强的毛玻璃卡片 - 不带呼吸效果 */
+.glass-card {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transition: all 0.5s ease;
+}
+
+
+
+/* 导航栏毛玻璃效果 - 不带呼吸动画 */
+.nav-glass {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 页脚毛玻璃效果 - 不带呼吸动画 */
+.footer-glass {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 呼吸动画工具类 */
+.animate-breathe-opacity {
+  animation: breathe-opacity 4s ease-in-out infinite;
+}
+
+.animate-breathe-blur {
+  animation: breathe-blur 5s ease-in-out infinite;
+}
+
+.animate-breathe-scale {
+  animation: breathe-scale 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+/* 选中文字样式 */
+::selection {
+  background: rgba(102, 126, 234, 0.3);
+  color: inherit;
+}
+
+body.theme-light ::selection {
+  background: rgba(59, 130, 246, 0.2);
+}
+
+/* 加载动画 */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading {
+  animation: spin 1s linear infinite;
+}
+
+/* 淡入动画 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* 缩放进入 */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scale-in {
+  animation: scaleIn 0.4s ease-out;
+}
+
+/* ==================== Element Plus MessageBox 关闭按钮样式覆盖 ==================== */
+/* 全局覆盖 MessageBox 关闭按钮的黑色背景 */
+.el-message-box__headerbtn {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.el-message-box__headerbtn:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+.el-message-box__headerbtn:focus,
+.el-message-box__headerbtn:active {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* 历史记录抽屉背景透明覆盖 */
+.history-drawer-inner.el-drawer,
+.history-drawer-inner .el-drawer {
+  background: transparent !important;
+  background-color: transparent !important;
+  --el-drawer-bg-color: transparent !important;
+}
+
+.history-drawer-inner.el-drawer .el-drawer__body,
+.history-drawer-inner .el-drawer .el-drawer__body {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.history-drawer-inner.el-drawer *,
+.history-drawer-inner .el-drawer * {
+  --el-drawer-bg-color: transparent !important;
+}
